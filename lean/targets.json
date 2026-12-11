@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200234-0B75-MaximumToeplitzFactorizationLengthOfComplexSquareMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $M\\in\\mathbb C^{n\\times n}$, let $\\operatorname{Toep}(M)$ be the minimum length of an ordered factorization of $M$ into $n\\times n$ Toeplitz matrices. Let $\\operatorname{Toep}_n=\\max_{M\\in\\mathbb C^{n\\times n}}\\operatorname{Toep}(M)$. The conjecture is that for every integer $n>1$,\n$$\n\\operatorname{Toep}_n=\\left\\lceil\\frac{n}{2}\\right\\rceil+1.\n$$\nEquivalently, for each such $n$, set $s=\\lceil n/2\\rceil+1$. Every complex matrix of order $n$ is a product of at most $s$ Toeplitz matrices of that order, and some complex matrix of order $n$ has no such factorization with fewer than $s$ factors.",
+          "title": "Maximum Toeplitz factorization length of complex square matrices",
+          "value": "The conjecture proposes an exact worst-case count of Toeplitz factors for complex square matrices in every dimension greater than one."
+        },
+        "zh": {
+          "statement": "对 $M\\in\\mathbb C^{n\\times n}$，令 $\\operatorname{Toep}(M)$ 为将 $M$ 写成若干个 $n\\times n$ Toeplitz 矩阵的有序乘积所需的最少因子数。令 $\\operatorname{Toep}_n=\\max_{M\\in\\mathbb C^{n\\times n}}\\operatorname{Toep}(M)$。猜想断言，对每个整数 $n>1$，\n$$\n\\operatorname{Toep}_n=\\left\\lceil\\frac{n}{2}\\right\\rceil+1.\n$$\n等价地，对每个这样的 $n$，令 $s=\\lceil n/2\\rceil+1$。任意 $n$ 阶复方阵都是至多 $s$ 个同阶 Toeplitz 矩阵的乘积，并且存在一个 $n$ 阶复方阵，无法用少于 $s$ 个这样的因子分解。",
+          "title": "复方阵的最大 Toeplitz 分解长度",
+          "value": "该猜想预测每个大于一的阶数下，分解复方阵在最坏情形中所需的确切 Toeplitz 因子数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ignacio García-Marco",
+          "Irene Márquez-Corbella",
+          "Daniel Seco"
+        ],
+        "locator": "Page seventeen, Section Five dot Three, Conjecture Five dot Three",
+        "path": "README.md",
+        "prior_credit": "García-Marco, Márquez-Corbella, and Seco proposed this conjecture as a replacement for the earlier conjecture of Ye and Lim on the maximum number of Toeplitz factors.",
+        "revision": "874884ab60fbf9c98637843839c6315f2ebb1671",
+        "sha256": "a39466790fb72b6a7c87c7a8696991eba13f2a2372551f78ca7db73d4d5c343d"
+      },
+      "state": "preparing",
+      "target_digest": "4034749359832be7ccbf58ee759f13f4acfeab9a734a0c15930802cfaf6edb31"
+    }
+  }
 }
