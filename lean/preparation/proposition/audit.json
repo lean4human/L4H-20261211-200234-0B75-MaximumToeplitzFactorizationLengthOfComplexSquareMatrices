@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero matrix and singular matrices of nonzero rank remain in scope at every included dimension, starting at order two.",
+      "clause": "matrix-domain",
+      "conclusion": "The factor family takes values in the same square complex matrix type as the input, as required on page one.",
+      "definitions": "The finite row and column types have the same size, and the complex entry type exactly matches the source definition.",
+      "dependencies": "Mathlib supplies the finite indices, complex entry type, and square matrix multiplication used by the target.",
+      "hypotheses": "The dimension must exceed one. Inputs and factors range over all complex square matrices of the given order, with unrestricted rank.",
+      "nonvacuity": "Zero and identity supply actual matrices of each admitted size, so the domain contains matrices of differing ranks.",
+      "quantifiers": "The matrix quantifiers for the universal upper bound and the existential witness both follow the dimension quantifier. The factors have that same dimension.",
+      "scope_and_credit": "The full complex domain follows the introductory definitions of García-Marco, Márquez-Corbella, and Seco.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equations reach the last row and column as successor entries. At order two exactly one pair of entries is compared.",
+      "clause": "toeplitz-condition",
+      "conclusion": "The equality identifies the current entry with its southeast neighbor. Iterating this equality makes each diagonal constant.",
+      "definitions": "Adding one to a zero-based index corresponds to advancing its one-based index by one in equation one of the paper.",
+      "dependencies": "The target uses bounded finite indices, with proof parameters justifying the validity of the successor indices.",
+      "hypotheses": "Both successor indices must remain strictly below the matrix dimension. The equation applies to all entries with those successors.",
+      "nonvacuity": "Identity and zero satisfy the equality, while a diagonal matrix with unequal adjacent main-diagonal entries fails it.",
+      "quantifiers": "The condition applies to every factor index and independently to the row and column indices for which successors exist.",
+      "scope_and_credit": "The definition is the ordinary Toeplitz condition in equation one on page one. It applies throughout each diagonal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both lengths queried by the final proposition are positive. The auxiliary predicate assigns the identity to an empty product.",
+      "clause": "ordered-decomposition",
+      "conclusion": "The input matrix equals the ordered product of all factors, matching the paper’s definition of decomposition on page one.",
+      "definitions": "The list enumerates the finite family by increasing index, and the list product multiplies the matrices in that order.",
+      "dependencies": "The correspondence uses the list order, the monoid product of square matrices, and the Toeplitz property of the identity matrix.",
+      "hypotheses": "Each factor is an ordinary square Toeplitz matrix of the same size over the complex numbers. Its rank is unrestricted.",
+      "nonvacuity": "Identity matrices can fill any number of additional slots and preserve the product. Every padded factor satisfies the Toeplitz condition.",
+      "quantifiers": "For a fixed input and length there must exist a family indexed by every slot of that length. Each factor satisfies the Toeplitz predicate.",
+      "scope_and_credit": "The factor order comes from the definition of Toeplitz decomposition on page one in the paper by García-Marco, Márquez-Corbella, and Seco.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimensions zero and one are excluded. Dimension two has proposed length two, and dimension three has proposed length three.",
+      "clause": "dimension-and-value",
+      "conclusion": "The formula then adds one after division. The same resulting length governs the universal upper bound and the attaining witness.",
+      "definitions": "Dividing the order increased by one by two with natural-number truncation gives half the order for even sizes and rounds half upward for odd sizes.",
+      "dependencies": "The arithmetic uses natural-number addition and division by two. The allowed sizes make subtraction by one exact.",
+      "hypotheses": "The source requires an integer greater than one. These integers identify with the naturals that satisfy the Lean inequality.",
+      "nonvacuity": "The paired conditions constrain every admissible dimension and require an actual extremal matrix at each size.",
+      "quantifiers": "The universal size binder precedes both bounds. The length depends on the size, and the witness is chosen separately for every size.",
+      "scope_and_credit": "The ceiling-based forecast is Conjecture Five dot Three of García-Marco, Márquez-Corbella, and Seco. Ye and Lim supplied the earlier floor-based forecast.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible size, order two, this upper bound asks for two slots. A one-factor decomposition can fill both after padding.",
+      "clause": "upper-bound",
+      "conclusion": "The universal clause bounds each matrix’s minimum length from above by the predicted maximum for its dimension.",
+      "definitions": "An exact length at the threshold is equivalent to a length at most that threshold by appending Toeplitz identity matrices.",
+      "dependencies": "Identity padding gives the exact-length equivalence. The finite upper bound cited on page two underwrites the source definition of the extremum.",
+      "hypotheses": "Every factor is a complex Toeplitz matrix of the prescribed size. The matrix to be factored can have any rank.",
+      "nonvacuity": "The bound includes singular examples as well as invertible ones and constrains the range of the ordered matrix product.",
+      "quantifiers": "For each admissible size, every complex square input must admit a suitable family of factors. The family can depend on the input.",
+      "scope_and_credit": "This is the universal half of the equality in the new conjecture. The authors state it for all complex square matrices of every permitted size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two, failure at the predecessor is failure to be a single Toeplitz factor. The predecessor is well defined at every allowed size.",
+      "clause": "attained-lower-bound",
+      "conclusion": "The witness has no factorization at the predecessor, which rules out every shorter length. The upper bound then forces its minimum to equal the threshold.",
+      "definitions": "If any shorter length were possible, repeated Toeplitz identity factors would extend it to the predecessor of the threshold.",
+      "dependencies": "The inference uses monotonicity of admissible lengths under Toeplitz identity padding and the upper-bound clause at the same dimension.",
+      "hypotheses": "The threshold is at least two, so its predecessor is a positive natural number within the paper’s positive-length convention.",
+      "nonvacuity": "The existential requirement rules out a smaller uniform upper bound. Together with the upper bound it supplies a matrix attaining the claimed maximum.",
+      "quantifiers": "For each admissible dimension the existential binder requires a complex square matrix of that dimension. The witness may vary with the dimension.",
+      "scope_and_credit": "This is the lower half of the full Conjecture Five dot Three. The documented three-dimensional result settles one instance of this requirement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7b953d7a2fea480d3375bbc32faeb74315d254bbde94e9bd768100cd65839db0",
+  "repository": "lean4human/L4H-20261211-200234-0B75-MaximumToeplitzFactorizationLengthOfComplexSquareMatrices",
+  "reviewer_operation": "site-review-fgW3nNyU2a2iiN5g62Lrvm72aHwqsWUshAlSnO64yFc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed preprint states the complex Toeplitz definition, ordered decomposition, individual minimal length and maximum over all matrices on page one. The uniform finite bound cited on page two makes that maximum well defined. Page seventeen states Conjecture Five dot Three for all dimensions greater than one with the ceiling of half the order plus one as the exact value. The frozen source and Lean clauses cover the complex matrix domain, the two diagonal successor bounds, ordered products, the size restriction and threshold, the upper bound on every matrix, and an attaining witness in each size. Identity padding relates the exact list lengths to the minimum-length wording in the paper.",
+  "source_digest": "a39466790fb72b6a7c87c7a8696991eba13f2a2372551f78ca7db73d4d5c343d",
+  "target_id": "proposition"
+}

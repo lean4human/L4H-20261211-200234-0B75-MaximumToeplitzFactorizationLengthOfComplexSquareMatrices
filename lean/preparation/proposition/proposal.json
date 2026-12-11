@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All matrices are square over $\\mathbb C$, including singular matrices.",
+      "id": "matrix-domain",
+      "lean_fragment": "∃ T : Fin s → Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $n\\times n$ matrix $T$ is Toeplitz if $T_{i,j}=T_{i+1,j+1}$ for every $1\\le i,j\\le n-1$.",
+      "id": "toeplitz-condition",
+      "lean_fragment": "∀ (k : Fin s) (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n        T k i j = T k ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A factorization of length $k$ has the form $M=T_1T_2\\cdots T_k$, with every factor Toeplitz and of order $n$.",
+      "id": "ordered-decomposition",
+      "lean_fragment": "∃ T : Fin s → Matrix (Fin n) (Fin n) ℂ,\n      (∀ (k : Fin s) (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n        T k i j = T k ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩) ∧\n      M = (List.ofFn T).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that for every integer $n>1$,\n$$\n\\operatorname{Toep}_n=\\left\\lceil\\frac{n}{2}\\right\\rceil+1.\n$$",
+      "id": "dimension-and-value",
+      "lean_fragment": "∀ n : ℕ, 1 < n →\n    let s := (n + 1) / 2 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every complex matrix of order $n$ is a product of at most $s$ Toeplitz matrices of that order",
+      "id": "upper-bound",
+      "lean_fragment": "∀ M : Matrix (Fin n) (Fin n) ℂ, HasToeplitzLength n s M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some complex matrix of order $n$ has no such factorization with fewer than $s$ factors.",
+      "id": "attained-lower-bound",
+      "lean_fragment": "∃ M : Matrix (Fin n) (Fin n) ℂ, ¬ HasToeplitzLength n (s - 1) M",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-874884ab60fbf9c98637843839c6315f2ebb1671",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives a common upper bound for all matrices of each order and requires a matrix of that order to attain the bound. It represents the ordered product using a finite list and uses Toeplitz identity factors to express bounded length by exact length.",
+      "credit": "Ignacio García-Marco, Irene Márquez-Corbella, and Daniel Seco proposed the ceiling-based formula in Conjecture Five dot Three of On the minimum number of Toeplitz factors of a matrix. Ye and Lim proposed the earlier floor-based formula.",
+      "motivation": "The conjecture predicts the exact worst-case length of a Toeplitz factorization for complex square matrices. The paper raises it after exhibiting a three-dimensional counterexample to the earlier prediction of Ye and Lim.",
+      "statement": "For $M\\in\\mathbb C^{n\\times n}$, let $\\operatorname{Toep}(M)$ be the minimum length of an ordered factorization of $M$ into $n\\times n$ Toeplitz matrices. Let $\\operatorname{Toep}_n=\\max_{M\\in\\mathbb C^{n\\times n}}\\operatorname{Toep}(M)$. The conjecture is that for every integer $n>1$,\n$$\n\\operatorname{Toep}_n=\\left\\lceil\\frac{n}{2}\\right\\rceil+1.\n$$\nEquivalently, for each such $n$, set $s=\\lceil n/2\\rceil+1$. Every complex matrix of order $n$ is a product of at most $s$ Toeplitz matrices of that order, and some complex matrix of order $n$ has no such factorization with fewer than $s$ factors.",
+      "title": "Maximum Toeplitz factorization length of complex square matrices"
+    },
+    "zh": {
+      "contribution": "形式化对各阶全部复方阵规定统一上界，并要求同阶存在达到该上界的矩阵。因子依次相乘，使用 Toeplitz 单位矩阵补足因子数，以恰好指定长度表达至多指定长度。",
+      "credit": "Ignacio García-Marco、Irene Márquez-Corbella 和 Daniel Seco 在《矩阵的最少 Toeplitz 因子数》的猜想五点三中提出向上取整的公式。较早的向下取整猜想由 Ye 和 Lim 提出。",
+      "motivation": "猜想预测每个大于一的阶数下，分解复方阵在最坏情形中所需的确切 Toeplitz 因子数。论文在给出否定 Ye 和 Lim 早期猜想的三阶反例后提出这一新猜想。",
+      "statement": "对 $M\\in\\mathbb C^{n\\times n}$，令 $\\operatorname{Toep}(M)$ 为将 $M$ 写成若干个 $n\\times n$ Toeplitz 矩阵的有序乘积所需的最少因子数。令 $\\operatorname{Toep}_n=\\max_{M\\in\\mathbb C^{n\\times n}}\\operatorname{Toep}(M)$。猜想断言，对每个整数 $n>1$，\n$$\n\\operatorname{Toep}_n=\\left\\lceil\\frac{n}{2}\\right\\rceil+1.\n$$\n等价地，对每个这样的 $n$，令 $s=\\lceil n/2\\rceil+1$。任意 $n$ 阶复方阵都是至多 $s$ 个同阶 Toeplitz 矩阵的乘积，并且存在一个 $n$ 阶复方阵，无法用少于 $s$ 个这样的因子分解。",
+      "title": "复方阵的最大 Toeplitz 分解长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200234-0B75-MaximumToeplitzFactorizationLengthOfComplexSquareMatrices",
+  "review_scope": {
+    "boundary_cases": "Dimensions zero and one lie outside the conjecture. The first included dimension is two. The threshold and its predecessor are both positive throughout the admitted range.",
+    "correspondence": {
+      "conclusion": "All matrices of the fixed order admit a decomposition within the proposed length and some matrix of that order needs that many factors.",
+      "correspondence": "Natural number division implements the ceiling of half the dimension by adding one before dividing by two. Toeplitz identity factors pad shorter decompositions, so exact-length existence and failure at one less encode the upper and attained lower bounds.",
+      "definitions": "Page one defines ordinary Toeplitz matrices by adjacent southeast diagonal equality and defines decomposition length by the number of ordered same-size factors. The maximum is taken over the individual minimum lengths.",
+      "hypotheses": "Each dimension is an integer strictly greater than one, and each matrix is square over the complex numbers. All ranks occur in the quantification in each permitted dimension.",
+      "reviewer": "site-review-fgW3nNyU2a2iiN5g62Lrvm72aHwqsWUshAlSnO64yFc",
+      "scope": "The target formalizes the entire positive assertion of Conjecture Five dot Three in all stated dimensions. The preceding conjectures and the three-dimensional specialization have distinct recorded scopes.",
+      "source_statement": "Page seventeen of the fixed preprint proposes the ceiling of half the order plus one as the exact maximal Toeplitz number in every order greater than one."
+    },
+    "dependencies": "The target imports Mathlib and uses complex matrices, natural arithmetic, finite indexing, and list products. Identity padding and the published uniform finite bound justify the correspondence to the source extremum.",
+    "domains": "The dimension is a natural number with lower bound two. All entries are complex, and row, column, and factor slots are finite index types. Matrices and factors may be singular.",
+    "nonvacuity": "Each allowed order has complex square matrices, including zero and identity. The finite bound cited in Theorem One dot One ensures the source minima exist and the largest minimum is attained.",
+    "preparer": "site-publication-874884ab60fbf9c98637843839c6315f2ebb1671",
+    "reviewer": "site-review-fgW3nNyU2a2iiN5g62Lrvm72aHwqsWUshAlSnO64yFc",
+    "source_sha256": "a39466790fb72b6a7c87c7a8696991eba13f2a2372551f78ca7db73d4d5c343d",
+    "target_digest": "4034749359832be7ccbf58ee759f13f4acfeab9a734a0c15930802cfaf6edb31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ignacio García-Marco",
+      "Irene Márquez-Corbella",
+      "Daniel Seco"
+    ],
+    "locator": "Page seventeen, Section Five dot Three, Conjecture Five dot Three",
+    "path": "README.md",
+    "prior_credit": "García-Marco, Márquez-Corbella, and Seco proposed this conjecture as a replacement for the earlier conjecture of Ye and Lim on the maximum number of Toeplitz factors.",
+    "revision": "874884ab60fbf9c98637843839c6315f2ebb1671",
+    "sha256": "a39466790fb72b6a7c87c7a8696991eba13f2a2372551f78ca7db73d4d5c343d"
+  },
+  "source_digest": "a39466790fb72b6a7c87c7a8696991eba13f2a2372551f78ca7db73d4d5c343d",
+  "sources": {
+    "README.md": {
+      "sha256": "a39466790fb72b6a7c87c7a8696991eba13f2a2372551f78ca7db73d4d5c343d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let HasToeplitzLength (n s : ℕ) (M : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n    ∃ T : Fin s → Matrix (Fin n) (Fin n) ℂ,\n      (∀ (k : Fin s) (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n        T k i j = T k ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩) ∧\n      M = (List.ofFn T).prod\n  ∀ n : ℕ, 1 < n →\n    let s := (n + 1) / 2 + 1\n    (∀ M : Matrix (Fin n) (Fin n) ℂ, HasToeplitzLength n s M) ∧\n      (∃ M : Matrix (Fin n) (Fin n) ℂ, ¬ HasToeplitzLength n (s - 1) M)\n",
+    "state": "preparing",
+    "target_digest": "4034749359832be7ccbf58ee759f13f4acfeab9a734a0c15930802cfaf6edb31"
+  },
+  "target_id": "proposition"
+}

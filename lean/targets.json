@@ -24,6 +24,30 @@
           "value": "该猜想预测每个大于一的阶数下，分解复方阵在最坏情形中所需的确切 Toeplitz 因子数。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimensions zero and one lie outside the conjecture. The first included dimension is two. The threshold and its predecessor are both positive throughout the admitted range.",
+        "correspondence": {
+          "conclusion": "All matrices of the fixed order admit a decomposition within the proposed length and some matrix of that order needs that many factors.",
+          "correspondence": "Natural number division implements the ceiling of half the dimension by adding one before dividing by two. Toeplitz identity factors pad shorter decompositions, so exact-length existence and failure at one less encode the upper and attained lower bounds.",
+          "definitions": "Page one defines ordinary Toeplitz matrices by adjacent southeast diagonal equality and defines decomposition length by the number of ordered same-size factors. The maximum is taken over the individual minimum lengths.",
+          "hypotheses": "Each dimension is an integer strictly greater than one, and each matrix is square over the complex numbers. All ranks occur in the quantification in each permitted dimension.",
+          "reviewer": "site-review-fgW3nNyU2a2iiN5g62Lrvm72aHwqsWUshAlSnO64yFc",
+          "scope": "The target formalizes the entire positive assertion of Conjecture Five dot Three in all stated dimensions. The preceding conjectures and the three-dimensional specialization have distinct recorded scopes.",
+          "source_statement": "Page seventeen of the fixed preprint proposes the ceiling of half the order plus one as the exact maximal Toeplitz number in every order greater than one."
+        },
+        "dependencies": "The target imports Mathlib and uses complex matrices, natural arithmetic, finite indexing, and list products. Identity padding and the published uniform finite bound justify the correspondence to the source extremum.",
+        "domains": "The dimension is a natural number with lower bound two. All entries are complex, and row, column, and factor slots are finite index types. Matrices and factors may be singular.",
+        "evidence": {
+          "audit_sha256": "69f27fee44b46268583dd3577921f8633c0cf62d1e2a2d6fd4eb57fb41222ba8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7b953d7a2fea480d3375bbc32faeb74315d254bbde94e9bd768100cd65839db0"
+        },
+        "nonvacuity": "Each allowed order has complex square matrices, including zero and identity. The finite bound cited in Theorem One dot One ensures the source minima exist and the largest minimum is attained.",
+        "preparer": "site-publication-874884ab60fbf9c98637843839c6315f2ebb1671",
+        "reviewer": "site-review-fgW3nNyU2a2iiN5g62Lrvm72aHwqsWUshAlSnO64yFc",
+        "source_sha256": "a39466790fb72b6a7c87c7a8696991eba13f2a2372551f78ca7db73d4d5c343d",
+        "target_digest": "4034749359832be7ccbf58ee759f13f4acfeab9a734a0c15930802cfaf6edb31"
+      },
       "source": {
         "authors": [
           "Ignacio García-Marco",
@@ -36,7 +60,7 @@
         "revision": "874884ab60fbf9c98637843839c6315f2ebb1671",
         "sha256": "a39466790fb72b6a7c87c7a8696991eba13f2a2372551f78ca7db73d4d5c343d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4034749359832be7ccbf58ee759f13f4acfeab9a734a0c15930802cfaf6edb31"
     }
   }
